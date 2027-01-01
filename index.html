@@ -12,7 +12,7 @@
     
    <style>
     :root {
-        --background: #E9E4D7;
+        --background: #FAFAF9;
         --text: #222b35;
         --secondary: #64707c;
         --accent: #205785;
@@ -170,23 +170,20 @@
         }
 
         .cv-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 12px;
-            padding: 10px 20px;
-            border: 1px solid var(--accent);
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: background 0.2s, color 0.2s;
-        }
+    display: inline-block;
+    margin-top: 12px;
+    color: #002147;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 
-        .cv-button:hover {
-            background: var(--accent);
-            color: white;
-            text-decoration: none;
-        }
+.cv-button:hover {
+    color: #002147;
+    text-decoration: underline;
+    opacity: 0.75;
+}
 
         .paper {
             padding: 26px 0;
@@ -378,12 +375,11 @@
                 <!-- Upload your CV as cv.pdf -->
 
                 <a href="cv.pdf"
-                   class="cv-button"
-                   target="_blank"
-                   rel="noopener">
-                    Curriculum Vitae
-                    <span aria-hidden="true">↗</span>
-                </a>
+   class="cv-button"
+   target="_blank"
+   rel="noopener">
+    Curriculum Vitae
+</a>
             </div>
 
         </section>
