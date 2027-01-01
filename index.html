@@ -1,1 +1,559 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Ibrahim Ben Araar | Research</title>
+    <meta name="description" content="Academic website of Ibrahim Ben Araar. Research, working papers and curriculum vitae.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #ffffff;
+            --text: #222b35;
+            --secondary: #64707c;
+            --accent: #205785;
+            --border: #e2e7ec;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+        .logo {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 65px 0;
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 20px;
+        }
+
+        .profile {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 55px;
+            align-items: start;
+            padding: 85px 0;
+        }
+
+        .portrait {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #f3f5f7;
+        }
+
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        h1, h2, h3 {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(36px, 5vw, 46px);
+            letter-spacing: -1.2px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 31px;
+            letter-spacing: -0.5px;
+            margin-bottom: 28px;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .affiliation {
+            color: var(--secondary);
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        p {
+            margin-bottom: 18px;
+        }
+
+        .research-interests {
+            margin-top: 26px;
+        }
+
+        .research-interests strong {
+            font-weight: 600;
+        }
+
+        .cv-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 20px;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .cv-button:hover {
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+        }
+
+        .paper {
+            padding: 26px 0;
+        }
+
+        .paper + .paper {
+            border-top: 1px solid var(--border);
+        }
+
+        .paper:first-of-type {
+            padding-top: 0;
+        }
+
+        .authors {
+            color: var(--secondary);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .paper-status {
+            font-size: 14px;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .paper-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        details {
+            margin-top: 12px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        details p {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #465361;
+        }
+
+        .empty {
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        .contact p {
+            margin-bottom: 6px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0 45px;
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 22px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 22px;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 45px 0;
+            }
+
+            .portrait {
+                max-width: 180px;
+            }
+
+            .profile-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            footer {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <header>
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <a class="logo" href="#top">Ibrahim Ben Araar</a>
+
+                <ul class="nav-links">
+                    <li><a href="#about">Home</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ABOUT -->
+
+        <section id="about" class="profile">
+
+            <div>
+                <!-- Upload your photograph as profile.jpg -->
+                <img
+                    src="profile.jpg"
+                    alt="Ibrahim Ben Araar"
+                    class="portrait"
+                >
+
+                <div class="profile-links">
+                    <a href="mailto:your.email@university.edu">Email ↗</a>
+
+                    <!-- Uncomment and update when available
+
+                    <a href="https://scholar.google.com/citations?user=YOUR_ID"
+                       target="_blank" rel="noopener">
+                        Google Scholar ↗
+                    </a>
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank" rel="noopener">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/YOUR_USERNAME"
+                       target="_blank" rel="noopener">
+                        LinkedIn ↗
+                    </a>
+
+                    -->
+                </div>
+            </div>
+
+            <div>
+                <h1>Ibrahim Ben Araar</h1>
+
+                <p class="affiliation">
+                    Your Academic Position<br>
+                    Your University
+                </p>
+
+                <p>
+                    Welcome to my academic website.
+                    I am a [position] at the [department] of
+                    [university].
+                </p>
+
+                <p>
+                    My research focuses on [research areas].
+                    I am particularly interested in [specific research
+                    questions and methodologies].
+                </p>
+
+                <p class="research-interests">
+                    <strong>Research interests</strong><br>
+                    Field 1, Field 2, Field 3.
+                </p>
+
+                <!-- Upload your CV as cv.pdf -->
+
+                <a href="cv.pdf"
+                   class="cv-button"
+                   target="_blank"
+                   rel="noopener">
+                    Curriculum Vitae
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- RESEARCH -->
+
+        <section id="research">
+
+            <h2>Working Papers</h2>
+
+            <!-- Remove this paragraph when adding your first paper -->
+
+            <p class="empty">Working papers will be available soon.</p>
+
+            <!--
+                WORKING PAPER TEMPLATE
+
+                Uncomment and duplicate this article for each new paper.
+                Store PDF files in the papers/ directory.
+
+            <article class="paper">
+
+                <h3>
+                    <a href="papers/paper-1.pdf" target="_blank" rel="noopener">
+                        Title of the Working Paper
+                    </a>
+                </h3>
+
+                <p class="authors">
+                    With Coauthor Name and Coauthor Name
+                </p>
+
+                <p class="paper-status">
+                    Working paper, January 2027
+                </p>
+
+                <div class="paper-links">
+                    <a href="papers/paper-1.pdf" target="_blank" rel="noopener">
+                        PDF ↗
+                    </a>
+
+                    <a href="papers/appendix-1.pdf" target="_blank" rel="noopener">
+                        Online Appendix ↗
+                    </a>
+
+                    <a href="https://github.com/YOUR_USERNAME/REPOSITORY"
+                       target="_blank" rel="noopener">
+                        Replication Code ↗
+                    </a>
+                </div>
+
+                <details>
+                    <summary>Abstract</summary>
+                    <p>
+                        Insert the abstract of your working paper here.
+                    </p>
+                </details>
+
+            </article>
+            -->
+
+        </section>
+
+        <!--
+        WORK IN PROGRESS
+
+        <section id="work-in-progress">
+
+            <h2>Work in Progress</h2>
+
+            <article class="paper">
+                <h3>Title of the Research Project</h3>
+
+                <p class="authors">
+                    With Coauthor Name
+                </p>
+
+                <details>
+                    <summary>Project description</summary>
+                    <p>
+                        Insert a short description of the project here.
+                    </p>
+                </details>
+            </article>
+
+        </section>
+        -->
+
+        <!--
+        PUBLICATIONS
+
+        <section id="publications">
+
+            <h2>Publications</h2>
+
+            <article class="paper">
+                <h3>Title of the Published Article</h3>
+
+                <p class="authors">
+                    With Coauthor Name
+                </p>
+
+                <p class="paper-status">
+                    Journal Name, Volume, Issue, Year.
+                </p>
+
+                <div class="paper-links">
+                    <a href="papers/publication-1.pdf" target="_blank" rel="noopener">
+                        PDF ↗
+                    </a>
+
+                    <a href="https://doi.org/YOUR_DOI" target="_blank" rel="noopener">
+                        Journal ↗
+                    </a>
+                </div>
+            </article>
+
+        </section>
+        -->
+
+        <!--
+        TEACHING
+
+        <section id="teaching">
+
+            <h2>Teaching</h2>
+
+            <article class="paper">
+                <h3>Course Name</h3>
+
+                <p class="authors">
+                    University Name, Academic Year
+                </p>
+
+                <p>Teaching Assistant, Undergraduate Level</p>
+            </article>
+
+        </section>
+        -->
+
+        <!-- CONTACT -->
+
+        <section id="contact" class="contact">
+
+            <h2>Contact</h2>
+
+            <p>Ibrahim Ben Araar</p>
+            <p>Department Name</p>
+            <p>University Name</p>
+            <p>City, Country</p>
+
+            <br>
+
+            <p>
+                <a href="mailto:your.email@university.edu">
+                    your.email@university.edu
+                </a>
+            </p>
+
+        </section>
+
+        <footer>
+            <span>© <span id="year"></span> Ibrahim Ben Araar</span>
+            <a href="#top">Back to top ↑</a>
+        </footer>
+
+    </main>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
