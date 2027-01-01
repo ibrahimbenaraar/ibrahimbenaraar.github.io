@@ -95,12 +95,22 @@
         }
 
         .profile {
-            display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 55px;
-            align-items: start;
-            padding: 85px 0;
-        }
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 55px;
+    align-items: start;
+    padding: 85px 0;
+}
+
+.profile > div:first-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.profile > div:last-child {
+    grid-column: 1;
+    grid-row: 1;
+}
 
         .portrait {
             width: 100%;
@@ -268,6 +278,11 @@
                 gap: 32px;
                 padding: 45px 0;
             }
+            .profile > div:first-child,
+.profile > div:last-child {
+    grid-column: 1;
+    grid-row: auto;
+}
 
             .portrait {
                 max-width: 180px;
@@ -292,21 +307,6 @@
 </head>
 
 <body id="top">
-
-    <header>
-        <div class="container">
-            <nav aria-label="Main navigation">
-                <a class="logo" href="#top">Ibrahim Ben Araar</a>
-
-                <ul class="nav-links">
-                    <li><a href="#about">Home</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="cv.pdf" target="_blank" rel="noopener">CV</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
     <main class="container">
 
